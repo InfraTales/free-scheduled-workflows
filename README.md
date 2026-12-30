@@ -4,6 +4,8 @@ This repo runs a real nightly job for $0 a month. Amazon EventBridge Scheduler s
 
 The point is the budget. Standard workflows get 4,000 free state transitions a month, and every state a run enters is one transition. This workflow enters 3 states on a normal night, so a 31-day month costs 93. The repo also has a counter that works out that number for any state machine and schedule, so you can check a design before you deploy it.
 
+The same shape fits scheduled AI jobs — nightly evals or an embedding refresh — as long as the per-item work stays inside one invocation and the state count stays inside the transition budget below.
+
 It's written in AWS CDK (TypeScript). The tests run the real handler against DynamoDB Local and the synthesized state machine on Step Functions Local.
 
 ## Architecture
@@ -79,6 +81,19 @@ $0 for the workflow on its own, assuming nothing else in the account uses the sa
 - [docs/cost.md](docs/cost.md): the transition budget and the other free tiers this uses
 - [docs/security.md](docs/security.md): roles, encryption and what we chose not to add
 - [docs/runbook.md](docs/runbook.md): what to do when an alarm fires, and how to re-run a day
+
+## Part of the $0 / always-free series
+
+Six InfraTales repos that each stay inside an AWS always-free allowance (allowances are account-wide, so running several together shares them — see each repo's `docs/cost.md`):
+
+- [lambda-always-free-api](https://github.com/InfraTales/lambda-always-free-api)
+- [aws-zero-spend-guardrails](https://github.com/InfraTales/aws-zero-spend-guardrails)
+- [free-scheduled-workflows](https://github.com/InfraTales/free-scheduled-workflows)
+- [free-tier-observability](https://github.com/InfraTales/free-tier-observability)
+- [dynamodb-always-free-design](https://github.com/InfraTales/dynamodb-always-free-design)
+- [cognito-free-auth](https://github.com/InfraTales/cognito-free-auth)
+
+More production-AI-on-AWS work: [rahulladumor.com](https://rahulladumor.com) · [InfraTales on GitHub](https://github.com/InfraTales)
 
 ---
 
